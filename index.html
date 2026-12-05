@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Beranda — Taman Margasatwa Ragunan</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a class="brand" href="index.html" aria-label="Taman Margasatwa Ragunan">
+        <img src="assets/logo-ragunan.svg" alt="Logo Taman Margasatwa Ragunan" width="36" height="36" />
+        <div class="brand-text">
+          <span class="brand-sub">Taman Margasatwa</span>
+          <span class="brand-title">RAGUNAN</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Navigasi Utama">
+        <a class="nav-link active" href="index.html" data-i18n="navHome">Beranda</a>
+        <a class="nav-link" href="tentang.html" data-i18n="navAbout">Tentang Ragunan</a>
+        <a class="nav-link" href="flora-fauna.html" data-i18n="navFlora">Flora &amp; Fauna</a>
+        <a class="nav-link" href="informasi-pengunjung.html" data-i18n="navInfo">Info Pengunjung</a>
+        <a class="nav-link" href="fasilitas.html" data-i18n="navFacility">Fasilitas</a>
+      </nav>
+
+      <div class="nav-utils">
+        <div class="nav-search-wrap">
+          <form id="desktopSearchForm" class="nav-search" role="search">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" stroke="#245B43" stroke-width="2"/>
+              <path d="M20 20L16.2 16.2" stroke="#245B43" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <input id="desktopSearchInput" type="search" placeholder="Cari satwa / info..." aria-label="Cari satwa atau informasi" autocomplete="off" />
+          </form>
+          <div id="desktopSearchDropdown" class="search-results-dropdown" role="listbox" aria-label="Hasil pencarian cepat"></div>
+        </div>
+
+        <div class="lang-switcher">
+          <button id="langBtn" class="lang-btn" type="button" aria-expanded="false" aria-haspopup="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" stroke="#245B43" stroke-width="1.8"/>
+              <path d="M3 12H21M12 3C14.5 5.5 15.8 8.7 15.8 12C15.8 15.3 14.5 18.5 12 21C9.5 18.5 8.2 15.3 8.2 12C8.2 8.7 9.5 5.5 12 3Z" stroke="#245B43" stroke-width="1.8"/>
+            </svg>
+            <span id="langLabel">ID</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M6 9L12 15L18 9" stroke="#245B43" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <div id="langMenu" class="lang-menu" role="menu">
+            <button class="lang-option active" type="button" data-lang="id">Indonesia (ID) <span>●</span></button>
+            <button class="lang-option" type="button" data-lang="en">English (EN) <span>●</span></button>
+          </div>
+        </div>
+
+        <button id="hamburgerBtn" class="hamburger-btn" type="button" aria-label="Buka menu navigasi" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 7H20M4 12H20M4 17H20" stroke="#245B43" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div id="drawerBackdrop" class="drawer-backdrop"></div>
+  <aside id="mobileDrawer" class="mobile-drawer" aria-label="Menu Navigasi Mobile">
+    <div class="drawer-header">
+      <span class="body-semibold" style="color: var(--color-primary-forest);">Menu Navigasi Ragunan</span>
+      <button id="drawerCloseBtn" class="drawer-close" type="button" aria-label="Tutup menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M6 6L18 18M18 6L6 18" stroke="#245B43" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <form id="drawerSearchForm" class="input-box" role="search">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <circle cx="11" cy="11" r="7" stroke="#245B43" stroke-width="2"/>
+        <path d="M20 20L16.2 16.2" stroke="#245B43" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <input id="drawerSearchInput" class="input-control" type="search" placeholder="Cari satwa atau informasi..." />
+    </form>
+
+    <nav class="drawer-links" aria-label="Menu Mobile">
+      <a class="drawer-link active" href="index.html"><span data-i18n="navHome">Beranda</span><span>→</span></a>
+      <a class="drawer-link" href="tentang.html"><span data-i18n="navAbout">Tentang Ragunan</span><span>→</span></a>
+      <a class="drawer-link" href="flora-fauna.html"><span data-i18n="navFlora">Flora &amp; Fauna</span><span>→</span></a>
+      <a class="drawer-link" href="informasi-pengunjung.html"><span data-i18n="navInfo">Informasi Pengunjung</span><span>→</span></a>
+      <a class="drawer-link" href="fasilitas.html"><span data-i18n="navFacility">Fasilitas</span><span>→</span></a>
+    </nav>
+
+    <button id="drawerLangBtn" class="input-box" type="button" style="cursor: pointer; justify-content: flex-start;">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <circle cx="12" cy="12" r="9" stroke="#245B43" stroke-width="1.8"/>
+        <path d="M3 12H21M12 3C14.5 5.5 15.8 8.7 15.8 12C15.8 15.3 14.5 18.5 12 21C9.5 18.5 8.2 15.3 8.2 12C8.2 8.7 9.5 5.5 12 3Z" stroke="#245B43" stroke-width="1.8"/>
+      </svg>
+      <span class="caption-medium" data-i18n="drawerLang">Bahasa: Indonesia (ID) / EN</span>
+    </button>
+
+    <a class="btn btn-primary" href="informasi-pengunjung.html" data-i18n="ctaInfoBtn">Informasi Pengunjung</a>
+  </aside>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="container">
+        <div class="hero-card">
+          <img class="hero-bg-img" src="assets/hero-ragunan.jpg" alt="Jalur pejalan kaki rindang di kawasan Taman Margasatwa Ragunan" />
+          <div class="hero-overlay"></div>
+          <div class="hero-content">
+            <span class="badge badge-accent" data-i18n="heroBadge">Konservasi · Edukasi · Wisata Alam</span>
+            <h1 data-i18n="heroTitle">Jelajahi Alam &amp; Satwa Nusantara di Taman Margasatwa Ragunan</h1>
+            <p class="hero-desc" data-i18n="heroDesc">Ruang hijau konservasi di Jakarta Selatan untuk mengenal keanekaragaman satwa, flora tropis, serta kegiatan edukasi keluarga yang nyaman dan informatif.</p>
+            <div class="hero-actions">
+              <a class="btn btn-orange" href="informasi-pengunjung.html" data-i18n="ctaInfoBtn">Informasi Pengunjung</a>
+              <a class="btn btn-white" href="flora-fauna.html" data-i18n="ctaFloraBtn">Jelajahi Satwa</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Informasi Singkat & Panduan Pengunjung -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header-left">
+            <span class="badge badge-soft">Informasi Penting</span>
+            <h2>Semua Informasi Kunjungan dalam Satu Tempat</h2>
+            <p class="section-subtitle">Temukan ringkasan tiket masuk, jam operasional, jadwal pakan satwa, dan profil singkat Ragunan secara cepat.</p>
+          </div>
+          <a class="btn btn-secondary" href="informasi-pengunjung.html">Panduan Lengkap →</a>
+        </div>
+
+        <div class="grid-4">
+          <article class="card">
+            <div class="card-top">
+              <div class="icon-box">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" stroke="#245B43" stroke-width="1.8"/>
+                  <path d="M12 11V16M12 8H12.01" stroke="#245B43" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <span class="badge badge-soft">Info Resmi</span>
+            </div>
+            <h3>Tentang Ragunan</h3>
+            <p class="card-value">[Placeholder Profil Resmi]</p>
+            <p class="card-desc">Kawasan konservasi, edukasi satwa, dan hutan kota di Jakarta Selatan.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <div class="icon-box">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M4 7C4 5.9 4.9 5 6 5H18C19.1 5 20 5.9 20 7V10C18.9 10 18 10.9 18 12C18 13.1 18.9 14 20 14V17C20 18.1 19.1 19 18 19H6C4.9 19 4 18.1 4 17V14C5.1 14 6 13.1 6 12C6 10.9 5.1 10 4 10V7Z" stroke="#245B43" stroke-width="1.8"/>
+                  <path d="M10 8V16" stroke="#245B43" stroke-width="1.8" stroke-dasharray="2 2"/>
+                </svg>
+              </div>
+              <span class="badge badge-soft">Tiket Masuk</span>
+            </div>
+            <h3>Tarif Kunjungan</h3>
+            <p class="card-value">[Placeholder Tarif Resmi]</p>
+            <p class="card-desc">Tarif masuk individu &amp; kendaraan mengikuti ketentuan resmi pengelola.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <div class="icon-box">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" stroke="#245B43" stroke-width="1.8"/>
+                  <path d="M12 7V12L15.5 14" stroke="#245B43" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <span class="badge badge-soft">Operasional</span>
+            </div>
+            <h3>Jam Buka Taman</h3>
+            <p class="card-value">[Placeholder Jam Resmi]</p>
+            <p class="card-desc">Jadwal layanan gerbang utama dan pusat informasi sebelum berkunjung.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <div class="icon-box">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <rect x="4" y="5" width="16" height="15" rx="2" stroke="#245B43" stroke-width="1.8"/>
+                  <path d="M4 10H20M8 3V7M16 3V7" stroke="#245B43" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <span class="badge badge-soft">Aktivitas</span>
+            </div>
+            <h3>Pemberian Pakan</h3>
+            <p class="card-value">[Placeholder Jadwal Pakan]</p>
+            <p class="card-desc">Sesi edukasi satwa bersama keeper di zona pilihan setiap pekan.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Rekomendasi Satwa -->
+    <section class="section section-soft">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header-left">
+            <span class="badge badge-forest">Flora &amp; Fauna</span>
+            <h2>Rekomendasi Satwa Pilihan</h2>
+            <p class="section-subtitle">Kenali beberapa satwa ikonik dan spesies dilindungi yang menjadi prioritas konservasi di Ragunan.</p>
+          </div>
+          <a class="btn btn-secondary" href="flora-fauna.html">Lihat Semua Satwa →</a>
+        </div>
+
+        <div class="grid-3">
+          <article class="animal-card">
+            <img class="animal-card-img" src="assets/orangutan.jpg" alt="Orangutan Kalimantan di habitat tropis" />
+            <div class="animal-card-body">
+              <span class="badge badge-soft">Primata · Konservasi</span>
+              <h3>Orangutan Kalimantan</h3>
+              <p class="animal-sci">Pongo pygmaeus · Mamalia</p>
+              <p class="card-desc">Primata cerdas asli Kalimantan yang dapat diamati di zona habitat bertema hutan tropis.</p>
+              <a class="btn btn-text" href="flora-fauna.html?q=Orangutan">Jelajahi Flora &amp; Fauna →</a>
+            </div>
+          </article>
+
+          <article class="animal-card">
+            <img class="animal-card-img" src="assets/harimau.jpg" alt="Harimau Sumatera berjalan di hutan hijau" />
+            <div class="animal-card-body">
+              <span class="badge badge-soft">Karnivora · Dilindungi</span>
+              <h3>Harimau Sumatera</h3>
+              <p class="animal-sci">Panthera tigris sumatrae · Mamalia</p>
+              <p class="card-desc">Subspesies harimau terkecil yang endemik Sumatera dan menjadi fokus pelestarian nasional.</p>
+              <a class="btn btn-text" href="flora-fauna.html?q=Harimau">Jelajahi Flora &amp; Fauna →</a>
+            </div>
+          </article>
+
+          <article class="animal-card">
+            <img class="animal-card-img" src="assets/gajah.jpg" alt="Gajah Sumatera di tepi perairan tropis" />
+            <div class="animal-card-body">
+              <span class="badge badge-soft">Herbivora · Mamalia Besar</span>
+              <h3>Gajah Sumatera</h3>
+              <p class="animal-sci">Elephas maximus sumatranus · Mamalia</p>
+              <p class="card-desc">Satwa sosial berbelalai panjang yang berperan menjaga keseimbangan ekosistem hutan.</p>
+              <a class="btn btn-text" href="flora-fauna.html?q=Gajah">Jelajahi Flora &amp; Fauna →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Jadwal Aktivitas & Pemberian Pakan -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header-left">
+            <span class="badge badge-soft">Agenda Harian</span>
+            <h2>Jadwal Aktivitas &amp; Pemberian Pakan Satwa</h2>
+            <p class="section-subtitle">Saksikan interaksi edukatif keeper bersama satwa. Waktu sesi bersifat [Placeholder — Verifikasi Jadwal Resmi].</p>
+          </div>
+          <a class="btn btn-secondary" href="informasi-pengunjung.html#jadwal">Cek Info Pengunjung →</a>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <span class="badge badge-orange" style="align-self: flex-start;">Pagi · [Jadwal Placeholder]</span>
+            <h3>Pemberian Pakan Orangutan</h3>
+            <p class="card-desc">Pengunjung dapat menyimak penjelasan perilaku makan dan konservasi primata.</p>
+            <p class="card-meta">Pusat Primata · [Verifikasi Jam]</p>
+          </article>
+
+          <article class="card">
+            <span class="badge badge-orange" style="align-self: flex-start;">Siang · [Jadwal Placeholder]</span>
+            <h3>Edukasi Habitat Harimau Sumatera</h3>
+            <p class="card-desc">Penjelasan keeper mengenai pelestarian karnivora endemik dan pengayaan kandang.</p>
+            <p class="card-meta">Zona Harimau · [Verifikasi Jam]</p>
+          </article>
+
+          <article class="card">
+            <span class="badge badge-orange" style="align-self: flex-start;">Sore · [Jadwal Placeholder]</span>
+            <h3>Pengenalan Satwa &amp; Flora Tropis</h3>
+            <p class="card-desc">Sesi edukasi terbuka untuk keluarga dan rombongan pelajar di jalur utama.</p>
+            <p class="card-meta">Area Edukasi · [Verifikasi Jam]</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fasilitas Pengunjung -->
+    <section class="section section-white">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header-left">
+            <span class="badge badge-soft">Kenyamanan</span>
+            <h2>Fasilitas Pengunjung Tersedia</h2>
+            <p class="section-subtitle">Sarana pendukung untuk memastikan pengalaman wisata keluarga yang aman, bersih, dan ramah semua usia.</p>
+          </div>
+          <a class="btn btn-secondary" href="fasilitas.html">Semua Fasilitas →</a>
+        </div>
+
+        <div class="grid-4">
+          <article class="card">
+            <div class="icon-box">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M4 13H20M6 13V18M18 13V18M7 13V9H17V13" stroke="#245B43" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3>Area Istirahat &amp; Taman</h3>
+            <p class="card-desc">Gazebo teduh, bangku taman, dan area piknik keluarga di bawah pepohonan rindang.</p>
+            <p class="card-meta">Tersebar di seluruh zona taman</p>
+          </article>
+
+          <article class="card">
+            <div class="icon-box">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="9" cy="6" r="2" stroke="#245B43" stroke-width="1.8"/>
+                <path d="M7 10H11V15H10V20H8V15H7V10Z" stroke="#245B43" stroke-width="1.8" stroke-linejoin="round"/>
+                <circle cx="16" cy="6" r="2" stroke="#245B43" stroke-width="1.8"/>
+                <path d="M14 10H18L19 15H17V20H15V15H13L14 10Z" stroke="#245B43" stroke-width="1.8" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3>Toilet &amp; Ruang Laktasi</h3>
+            <p class="card-desc">Fasilitas sanitasi bersih termasuk akses khusus penyandang disabilitas dan ruang ibu menyusui.</p>
+            <p class="card-meta">Tersedia di setiap sektor utama</p>
+          </article>
+
+          <article class="card">
+            <div class="icon-box">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M7 4V11M5 4V8C5 9.1 5.9 10 7 10C8.1 10 9 9.1 9 8V4M7 11V20M16 4V20M16 4C18 4 19 6 19 9C19 11 18 12 16 12" stroke="#245B43" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3>Tempat Makan &amp; Kuliner</h3>
+            <p class="card-desc">Kantin dan area bersantap tertata dengan pilihan makanan serta minuman higienis.</p>
+            <p class="card-meta">Zona Sentral &amp; Dekat Gerbang</p>
+          </article>
+
+          <article class="card">
+            <div class="icon-box">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="4" y="4" width="16" height="16" rx="4" stroke="#245B43" stroke-width="1.8"/>
+                <path d="M9.5 16V8H13C14.4 8 15.5 9 15.5 10.5C15.5 12 14.4 13 13 13H9.5" stroke="#245B43" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3>Area Parkir Terpadu</h3>
+            <p class="card-desc">Kapasitas parkir roda dua, roda empat, dan bus wisata dengan akses gerbang tertata.</p>
+            <p class="card-meta">Pintu Masuk Utara, Barat &amp; Timur</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Berita & Kegiatan Terbaru -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header-left">
+            <span class="badge badge-soft">Kabar Ragunan</span>
+            <h2>Berita &amp; Kegiatan Terbaru</h2>
+            <p class="section-subtitle">Pembaruan program edukasi lingkungan, kegiatan sekolah, dan inisiatif konservasi.</p>
+          </div>
+          <a class="btn btn-secondary" href="tentang.html">Tentang Ragunan →</a>
+        </div>
+
+        <div class="news-grid">
+          <article class="news-featured">
+            <img class="news-featured-img" src="assets/konservasi.jpg" alt="Kunjungan edukasi keluarga dan pelajar di Taman Margasatwa Ragunan" />
+            <div class="news-featured-body">
+              <span class="badge badge-soft">Program Edukasi · [Tanggal Placeholder]</span>
+              <h3>Kunjungan Edukasi Alam &amp; Pengenalan Konservasi Pelajar</h3>
+              <p class="card-desc">Program pembelajaran luar ruang untuk mengenal ekosistem tropis, peran satwa langka, dan kepedulian lingkungan bersama pemandu.</p>
+            </div>
+          </article>
+
+          <div class="news-stack">
+            <article class="news-compact">
+              <span class="news-tag-orange">Pembaruan Layanan · [Tanggal Placeholder]</span>
+              <p class="body-semibold">Penataan Papan Arah &amp; Zona Informasi Pengunjung</p>
+              <p class="card-desc">Peningkatan navigasi jalur pejalan kaki dan titik informasi di gerbang utama.</p>
+            </article>
+            <article class="news-compact">
+              <span class="news-tag-orange">Konservasi · [Tanggal Placeholder]</span>
+              <p class="body-semibold">Kampanye Taman Hijau Bebas Sampah Plastik Sekali Pakai</p>
+              <p class="card-desc">Imbauan membawa botol minum pribadi untuk menjaga kebersihan habitat satwa.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="cta-section">
+      <div class="container">
+        <div class="cta-banner">
+          <div class="cta-banner-text">
+            <h2 data-i18n="ctaPlanTitle">Siap Merencanakan Kunjungan ke Ragunan?</h2>
+            <p data-i18n="ctaPlanSub">Periksa informasi tiket, jam operasional, peta area, dan peraturan pengunjung sebelum berangkat.</p>
+          </div>
+          <div class="cta-banner-actions">
+            <a class="btn btn-orange" href="informasi-pengunjung.html" data-i18n="ctaInfoBtn">Informasi Pengunjung</a>
+            <a class="btn btn-white" href="flora-fauna.html" data-i18n="ctaFloraBtn">Jelajahi Satwa</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="brand">
+            <img src="assets/logo-ragunan.svg" alt="Logo Ragunan" width="32" height="32" />
+            <span class="body-semibold" style="color: var(--color-surface-white);">Taman Margasatwa Ragunan</span>
+          </div>
+          <p class="caption">Kawasan konservasi flora &amp; fauna, wisata edukasi keluarga, serta ruang terbuka hijau di Jakarta Selatan.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Navigasi</h4>
+          <a href="index.html">Beranda</a>
+          <a href="tentang.html">Tentang Ragunan</a>
+          <a href="flora-fauna.html">Flora &amp; Fauna</a>
+          <a href="informasi-pengunjung.html">Informasi Pengunjung</a>
+          <a href="fasilitas.html">Fasilitas</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Lokasi &amp; Kontak</h4>
+          <p class="caption">[Placeholder Alamat Resmi: Jl. Harsono RM No. 1, Pasar Minggu, Jakarta Selatan — Verifikasi Resmi]</p>
+          <p class="caption">Telepon: [Placeholder Kontak Resmi]</p>
+          <p class="caption">Email: [Placeholder Email Resmi]</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Media Sosial &amp; Layanan</h4>
+          <p class="caption">Instagram · YouTube · Website Resmi</p>
+          <p class="footer-hours">Jam Layanan: [Placeholder Jam Operasional Resmi]</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Redesign Konseptual — Taman Margasatwa Ragunan</span>
+        <span>Modern Nature &amp; Wildlife Design System</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

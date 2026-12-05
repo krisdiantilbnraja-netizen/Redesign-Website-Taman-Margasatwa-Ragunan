@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flora &amp; Fauna — Taman Margasatwa Ragunan</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a class="brand" href="index.html" aria-label="Taman Margasatwa Ragunan">
+        <img src="assets/logo-ragunan.svg" alt="Logo Taman Margasatwa Ragunan" width="36" height="36" />
+        <div class="brand-text">
+          <span class="brand-sub">Taman Margasatwa</span>
+          <span class="brand-title">RAGUNAN</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Navigasi Utama">
+        <a class="nav-link" href="index.html" data-i18n="navHome">Beranda</a>
+        <a class="nav-link" href="tentang.html" data-i18n="navAbout">Tentang Ragunan</a>
+        <a class="nav-link active" href="flora-fauna.html" data-i18n="navFlora">Flora &amp; Fauna</a>
+        <a class="nav-link" href="informasi-pengunjung.html" data-i18n="navInfo">Info Pengunjung</a>
+        <a class="nav-link" href="fasilitas.html" data-i18n="navFacility">Fasilitas</a>
+      </nav>
+
+      <div class="nav-utils">
+        <div class="nav-search-wrap">
+          <form id="desktopSearchForm" class="nav-search" role="search">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" stroke="#245B43" stroke-width="2"/>
+              <path d="M20 20L16.2 16.2" stroke="#245B43" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <input id="desktopSearchInput" type="search" placeholder="Cari satwa / info..." aria-label="Cari satwa atau informasi" autocomplete="off" />
+          </form>
+          <div id="desktopSearchDropdown" class="search-results-dropdown" role="listbox" aria-label="Hasil pencarian cepat"></div>
+        </div>
+
+        <div class="lang-switcher">
+          <button id="langBtn" class="lang-btn" type="button" aria-expanded="false" aria-haspopup="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" stroke="#245B43" stroke-width="1.8"/>
+              <path d="M3 12H21M12 3C14.5 5.5 15.8 8.7 15.8 12C15.8 15.3 14.5 18.5 12 21C9.5 18.5 8.2 15.3 8.2 12C8.2 8.7 9.5 5.5 12 3Z" stroke="#245B43" stroke-width="1.8"/>
+            </svg>
+            <span id="langLabel">ID</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M6 9L12 15L18 9" stroke="#245B43" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <div id="langMenu" class="lang-menu" role="menu">
+            <button class="lang-option active" type="button" data-lang="id">Indonesia (ID) <span>●</span></button>
+            <button class="lang-option" type="button" data-lang="en">English (EN) <span>●</span></button>
+          </div>
+        </div>
+
+        <button id="hamburgerBtn" class="hamburger-btn" type="button" aria-label="Buka menu navigasi" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 7H20M4 12H20M4 17H20" stroke="#245B43" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div id="drawerBackdrop" class="drawer-backdrop"></div>
+  <aside id="mobileDrawer" class="mobile-drawer" aria-label="Menu Navigasi Mobile">
+    <div class="drawer-header">
+      <span class="body-semibold" style="color: var(--color-primary-forest);">Menu Navigasi Ragunan</span>
+      <button id="drawerCloseBtn" class="drawer-close" type="button" aria-label="Tutup menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M6 6L18 18M18 6L6 18" stroke="#245B43" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <form id="drawerSearchForm" class="input-box" role="search">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <circle cx="11" cy="11" r="7" stroke="#245B43" stroke-width="2"/>
+        <path d="M20 20L16.2 16.2" stroke="#245B43" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <input id="drawerSearchInput" class="input-control" type="search" placeholder="Cari satwa atau informasi..." />
+    </form>
+
+    <nav class="drawer-links" aria-label="Menu Mobile">
+      <a class="drawer-link" href="index.html"><span data-i18n="navHome">Beranda</span><span>→</span></a>
+      <a class="drawer-link" href="tentang.html"><span data-i18n="navAbout">Tentang Ragunan</span><span>→</span></a>
+      <a class="drawer-link active" href="flora-fauna.html"><span data-i18n="navFlora">Flora &amp; Fauna</span><span>→</span></a>
+      <a class="drawer-link" href="informasi-pengunjung.html"><span data-i18n="navInfo">Informasi Pengunjung</span><span>→</span></a>
+      <a class="drawer-link" href="fasilitas.html"><span data-i18n="navFacility">Fasilitas</span><span>→</span></a>
+    </nav>
+
+    <button id="drawerLangBtn" class="input-box" type="button" style="cursor: pointer; justify-content: flex-start;">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <circle cx="12" cy="12" r="9" stroke="#245B43" stroke-width="1.8"/>
+        <path d="M3 12H21M12 3C14.5 5.5 15.8 8.7 15.8 12C15.8 15.3 14.5 18.5 12 21C9.5 18.5 8.2 15.3 8.2 12C8.2 8.7 9.5 5.5 12 3Z" stroke="#245B43" stroke-width="1.8"/>
+      </svg>
+      <span class="caption-medium" data-i18n="drawerLang">Bahasa: Indonesia (ID) / EN</span>
+    </button>
+
+    <a class="btn btn-primary" href="informasi-pengunjung.html" data-i18n="ctaInfoBtn">Informasi Pengunjung</a>
+  </aside>
+
+  <main>
+    <!-- Page Header -->
+    <section class="page-header">
+      <div class="container page-header-inner">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Beranda</a>
+          <span>/</span>
+          <span>Flora &amp; Fauna</span>
+        </nav>
+        <h1 data-i18n="floraTitle">Galeri Flora &amp; Fauna Nusantara</h1>
+        <p>Telusuri koleksi satwa dan tumbuhan tropis Taman Margasatwa Ragunan berdasarkan kelompok taksonomi dan habitat.</p>
+      </div>
+    </section>
+
+    <!-- Filter & Galeri -->
+    <section class="section">
+      <div class="container">
+        <div class="filter-toolbar">
+          <div class="form-group">
+            <label class="form-label" for="floraSearchInput">Cari Satwa &amp; Flora</label>
+            <div class="input-box">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" stroke="#245B43" stroke-width="2"/>
+                <path d="M20 20L16.2 16.2" stroke="#245B43" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              <input id="floraSearchInput" class="input-control" type="search" placeholder="Cari nama satwa (mis. Orangutan, Komodo)..." />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="floraCategorySelect">Kategori Kelompok</label>
+            <select id="floraCategorySelect" class="input-box">
+              <option value="all">Semua Kelompok Satwa</option>
+              <option value="mamalia">Mamalia</option>
+              <option value="reptil">Reptil</option>
+              <option value="aves">Aves / Burung</option>
+              <option value="flora">Flora Tropis</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="filter-chips" role="group" aria-label="Filter kategori satwa">
+          <button class="chip-btn active" type="button" data-category="all">Semua (6)</button>
+          <button class="chip-btn" type="button" data-category="mamalia">Mamalia</button>
+          <button class="chip-btn" type="button" data-category="reptil">Reptil</button>
+          <button class="chip-btn" type="button" data-category="aves">Aves / Burung</button>
+          <button class="chip-btn" type="button" data-category="flora">Flora Tropis</button>
+        </div>
+
+        <div class="grid-3">
+          <article class="animal-card" data-category="mamalia" data-full-desc="Orangutan Kalimantan (Pongo pygmaeus) adalah primata arboreal endemik Pulau Kalimantan yang dikenal sangat cerdas, menggunakan alat sederhana untuk mencari makan, dan beristirahat di sarang pohon. Di Ragunan, habitatnya ditata rindang menyerupai hutan hujan tropis untuk mendukung kesejahteraan dan edukasi konservasi.">
+            <img class="animal-card-img" src="assets/orangutan.jpg" alt="Orangutan Kalimantan duduk di dahan pohon hijau" />
+            <div class="animal-card-body">
+              <span class="badge badge-soft">Mamalia · Primata</span>
+              <h3>Orangutan Kalimantan</h3>
+              <p class="animal-sci">Pongo pygmaeus · Terancam Kritis</p>
+              <p class="card-desc">Primata arboreal cerdas asli hutan hujan Kalimantan yang dirawat di kawasan konservasi Ragunan.</p>
+              <button class="btn btn-text animal-detail-trigger" type="button">Pelajari Satwa →</button>
+            </div>
+          </article>
+
+          <article class="animal-card" data-category="mamalia" data-full-desc="Harimau Sumatera (Panthera tigris sumatrae) merupakan satu-satunya subspesies harimau yang masih bertahan di Indonesia. Berukuran lebih kecil dibanding kerabatnya di daratan Asia, harimau ini memiliki corak loreng rapat serta kemampuan berenang yang handal untuk berburu dan beradaptasi di hutan Sumatera.">
+            <img class="animal-card-img" src="assets/harimau.jpg" alt="Harimau Sumatera berjalan di hutan hujan" />
+            <div class="animal-card-body">
+              <span class="badge badge-soft">Mamalia · Karnivora</span>
+              <h3>Harimau Sumatera</h3>
+              <p class="animal-sci">Panthera tigris sumatrae · Dilindungi</p>
+              <p class="card-desc">Satwa pemangsa endemik Pulau Sumatera yang memiliki corak loreng rapat dan kemampuan berenang.</p>
+              <button class="btn btn-text animal-detail-trigger" type="button">Pelajari Satwa →</button>
+            </div>
+          </article>
+
+          <article class="animal-card" data-category="mamalia" data-full-desc="Gajah Sumatera (Elephas maximus sumatranus) adalah mamalia darat terbesar di Indonesia dan berperan penting sebagai penyebar biji alami di hutan tropis. Hidup dalam kelompok sosial yang dipimpin gajah betina dewasa, pelestariannya menjadi fokus utama konservasi satwa besar Nusantara.">
+            <img class="animal-card-img" src="assets/gajah.jpg" alt="Gajah Sumatera di tepi kolam alami" />
+            <div class="animal-card-body">
+              <span class="badge badge-soft">Mamalia · Herbivora</span>
+              <h3>Gajah Sumatera</h3>
+              <p class="animal-sci">Elephas maximus sumatranus · Dilindungi</p>
+              <p class="card-desc">Mamalia darat terbesar di Indonesia yang hidup berkelompok dan membutuhkan ruang jelajah luas.</p>
+              <button class="btn btn-text animal-detail-trigger" type="button">Pelajari Satwa →</button>
+            </div>
+          </article>
+
+          <article class="animal-card" data-category="reptil" data-full-desc="Komodo (Varanus komodoensis) adalah kadal terbesar di dunia yang berasal dari Kepulauan Nusa Tenggara Timur. Satwa purba endemik Indonesia ini memiliki penciuman sangat tajam dan kulit bersisik kuat, serta menjadi salah satu daya tarik edukasi reptil terpopuler.">
+            <img class="animal-card-img" src="assets/komodo.jpg" alt="Komodo berjemur di atas bebatuan alami" />
+            <div class="animal-card-body">
+              <span class="badge badge-soft">Reptil · Endemik</span>
+              <h3>Komodo</h3>
+              <p class="animal-sci">Varanus komodoensis · Endemik NTT</p>
+              <p class="card-desc">Kadal terbesar di dunia asal Kepulauan Nusa Tenggara yang menjadi ikon satwa purba Indonesia.</p>
+              <button class="btn btn-text animal-detail-trigger" type="button">Pelajari Satwa →</button>
+            </div>
+          </article>
+
+          <article class="animal-card" data-category="aves" data-full-desc="Merak Hijau Jawa (Pavo muticus) adalah burung berukuran besar asal Asia Tenggara dengan bulu leher dan ekor berwarna hijau keemasan berkilau. Satwa ini dilindungi karena populasinya di alam liar terus terancam penyempitan habitat.">
+            <img class="animal-card-img" src="assets/merak.jpg" alt="Merak Hijau Jawa bertengger di dahan pohon" />
+            <div class="animal-card-body">
+              <span class="badge badge-soft">Aves · Burung</span>
+              <h3>Merak Hijau Jawa</h3>
+              <p class="animal-sci">Pavo muticus · Dilindungi</p>
+              <p class="card-desc">Unggas dengan bulu ekor hijau keemasan yang megah dan hidup di tepian hutan tropis.</p>
+              <button class="btn btn-text animal-detail-trigger" type="button">Pelajari Satwa →</button>
+            </div>
+          </article>
+
+          <article class="animal-card" data-category="flora" data-full-desc="Kawasan Taman Margasatwa Ragunan menaungi beragam koleksi pepohonan tropis peneduh, palem, pakis, dan tanaman hutan kota yang menciptakan mikroklimat sejuk di Jakarta Selatan sekaligus menjadi penyangga alami bagi habitat berbagai spesies satwa.">
+            <img class="animal-card-img" src="assets/hero-ragunan.jpg" alt="Kanopi hutan tropis dan jalan kayu di Ragunan" />
+            <div class="animal-card-body">
+              <span class="badge badge-soft">Flora · Hutan Kota</span>
+              <h3>Kanopi &amp; Flora Tropis</h3>
+              <p class="animal-sci">Beragam Spesies Pohon Peneduh</p>
+              <p class="card-desc">Koleksi pepohonan rindang tropis yang menjadi paru-paru kota sekaligus peneduh habitat satwa.</p>
+              <button class="btn btn-text animal-detail-trigger" type="button">Pelajari Flora →</button>
+            </div>
+          </article>
+        </div>
+
+        <div id="floraEmptyState" class="empty-state" style="margin-top: 24px;">
+          <h3>Satwa atau Flora Tidak Ditemukan</h3>
+          <p class="card-desc">Coba ubah kata kunci pencarian atau pilih kategori lain untuk melihat koleksi Taman Margasatwa Ragunan.</p>
+          <button id="floraResetBtn" class="btn btn-primary" type="button">Tampilkan Semua</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="cta-section">
+      <div class="container">
+        <div class="cta-banner">
+          <div class="cta-banner-text">
+            <h2 data-i18n="ctaPlanTitle">Siap Merencanakan Kunjungan ke Ragunan?</h2>
+            <p data-i18n="ctaPlanSub">Periksa informasi tiket, jam operasional, peta area, dan peraturan pengunjung sebelum berangkat.</p>
+          </div>
+          <div class="cta-banner-actions">
+            <a class="btn btn-orange" href="informasi-pengunjung.html" data-i18n="ctaInfoBtn">Informasi Pengunjung</a>
+            <a class="btn btn-white" href="fasilitas.html">Lihat Fasilitas</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal Detail Satwa -->
+  <div id="animalModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <img id="modalImg" class="modal-img" src="" alt="" />
+      <div class="modal-body">
+        <span id="modalBadge" class="badge badge-soft" style="align-self: flex-start;"></span>
+        <h2 id="modalTitle" style="font-size: 24px;"></h2>
+        <p id="modalSci" class="animal-sci"></p>
+        <p id="modalDesc" class="body-text" style="color: var(--color-text-secondary);"></p>
+        <div class="modal-actions">
+          <a class="btn btn-secondary" href="informasi-pengunjung.html#jadwal">Cek Jadwal Pakan</a>
+          <button id="modalCloseBtn" class="btn btn-primary" type="button">Tutup</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="brand">
+            <img src="assets/logo-ragunan.svg" alt="Logo Ragunan" width="32" height="32" />
+            <span class="body-semibold" style="color: var(--color-surface-white);">Taman Margasatwa Ragunan</span>
+          </div>
+          <p class="caption">Kawasan konservasi flora &amp; fauna, wisata edukasi keluarga, serta ruang terbuka hijau di Jakarta Selatan.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Navigasi</h4>
+          <a href="index.html">Beranda</a>
+          <a href="tentang.html">Tentang Ragunan</a>
+          <a href="flora-fauna.html">Flora &amp; Fauna</a>
+          <a href="informasi-pengunjung.html">Informasi Pengunjung</a>
+          <a href="fasilitas.html">Fasilitas</a>
+        </div>
+        <div class="footer-col">
+          <h4>Lokasi &amp; Kontak</h4>
+          <p class="caption">[Placeholder Alamat Resmi: Jl. Harsono RM No. 1, Pasar Minggu, Jakarta Selatan — Verifikasi Resmi]</p>
+          <p class="caption">Telepon: [Placeholder Kontak Resmi]</p>
+          <p class="caption">Email: [Placeholder Email Resmi]</p>
+        </div>
+        <div class="footer-col">
+          <h4>Media Sosial &amp; Layanan</h4>
+          <p class="caption">Instagram · YouTube · Website Resmi</p>
+          <p class="footer-hours">Jam Layanan: [Placeholder Jam Operasional Resmi]</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Redesign Konseptual — Taman Margasatwa Ragunan</span>
+        <span>Modern Nature &amp; Wildlife Design System</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
